@@ -382,9 +382,8 @@ export default function InvitePage() {
           </div>
         </section>
 
-        {/* RSVP 
+        {/* RSVP   */}
         <RSVPSection guestName={guestName} />
-        */}
 
         {/* Footer */}
         <footer className={styles.footer}>
