@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router-dom"
+import { useSearchParams, useParams } from "react-router-dom"
 import { useRef, useState, useEffect } from "react"
 import { useInvitation } from "../context/InvitationContext"
 import RSVPSection from "../components/RSVPSection"
@@ -32,6 +32,7 @@ const OPEN_BTN = {
 // ──────────────────────────────────────────────────────────────────────────────
 
 export default function InvitePage() {
+  const { clientId } = useParams()
   const [params] = useSearchParams()
   const guestName = params.get("guest") || ""
   const { data } = useInvitation()
@@ -96,11 +97,9 @@ export default function InvitePage() {
     setTimeout(() => setOpened(true), 900)
   }
 
-  // ── Edit these to change the event date, time, and song ──────────────────
-  const EVENT_DATE = "2026-05-22" // YYYY-MM-DD
-  const EVENT_TIME = "06:00" // 24-hour HH:MM
-  const SONG_SRC = "/images/song.mp3"
-  // ──────────────────────────────────────────────────────────────────────────
+  const EVENT_DATE = data.eventDate || "2026-05-22"
+  const EVENT_TIME = data.eventTime || "06:00"
+  const SONG_SRC = data.songSrc || "/images/song.mp3"
 
   // Countdown timer
   const [countdown, setCountdown] = useState({
@@ -382,8 +381,8 @@ export default function InvitePage() {
           </div>
         </section>
 
-        {/* RSVP   */}
-        <RSVPSection guestName={guestName} />
+        {/* RSVP */}
+        <RSVPSection guestName={guestName} clientId={clientId} />
 
         {/* Footer */}
         <footer className={styles.footer}>

@@ -3,14 +3,14 @@ import * as XLSX from 'xlsx';
 import { useInvitation } from '../context/InvitationContext';
 import styles from './GuestListSection.module.css';
 
-export default function GuestListSection() {
+export default function GuestListSection({ clientId }) {
   const { data, update } = useInvitation();
   const fileRef = useRef();
   const [newName, setNewName] = useState('');
   const [copiedId, setCopiedId] = useState(null);
   const [allCopied, setAllCopied] = useState(false);
 
-  const baseUrl = `${window.location.origin}/invite`;
+  const baseUrl = `${window.location.origin}/invite/${clientId}`;
 
   const guestLink = (name) => `${baseUrl}?guest=${encodeURIComponent(name)}`;
 

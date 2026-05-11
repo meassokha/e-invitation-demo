@@ -312,3 +312,187 @@
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 24px;
 }
+
+/* ── Client switcher bar ── */
+.clientBar {
+  background: #1e1610;
+  border-bottom: 1px solid #3d2f27;
+  padding: 0 16px;
+}
+.clientBarInner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  flex-wrap: wrap;
+}
+.clientBarLabel {
+  font-size: 11px;
+  color: #7a6050;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  flex-shrink: 0;
+}
+.clientTabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.clientTab {
+  background: none;
+  border: 1px solid #4a3c34;
+  color: #a08060;
+  border-radius: 6px;
+  padding: 4px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.clientTab:hover { background: #3d2f27; color: #f0e6d6; }
+.clientTabActive {
+  background: #5c3d2e;
+  color: #d4af8a;
+  border-color: #7a5240;
+  font-weight: 700;
+}
+.newClientBtn {
+  background: #d4af8a;
+  color: #2c2420;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.newClientBtn:hover { background: #c49a6c; }
+
+/* New client form */
+.newClientForm {
+  padding: 16px;
+  border-top: 1px solid #3d2f27;
+  background: #251a12;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.newClientFields {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.newClientFields > div {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.newClientFields label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a08060;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.fieldHint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #7a6050;
+  font-size: 11px;
+}
+.newClientFields input {
+  background: #1a1009;
+  border: 1px solid #4a3c34;
+  border-radius: 6px;
+  color: #f0e6d6;
+  padding: 8px 12px;
+  font-size: 13px;
+  outline: none;
+}
+.newClientFields input:focus { border-color: #d4af8a; }
+.newClientError {
+  font-size: 13px;
+  color: #e57373;
+}
+.newClientActions {
+  display: flex;
+  gap: 8px;
+}
+.createBtn {
+  background: #d4af8a;
+  color: #2c2420;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.createBtn:hover { background: #c49a6c; }
+.cancelBtn {
+  background: none;
+  color: #a08060;
+  border: 1px solid #4a3c34;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.cancelBtn:hover { color: #d4af8a; }
+
+/* Empty state */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 8px;
+  color: #888;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* Client badge in header */
+.clientBadge {
+  font-size: 11px;
+  color: #aaa;
+  background: #f0ebe5;
+  border-radius: 4px;
+  padding: 2px 8px;
+  letter-spacing: 0.5px;
+  margin-left: 12px;
+  font-family: monospace;
+}
+
+/* Report + delete buttons in sidebar */
+.reportBtn {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: none;
+  color: #a08060;
+  border: 1px dashed #5c3d2e;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+  transition: color 0.15s;
+}
+.reportBtn:hover { color: #d4af8a; }
+.deleteClientBtn {
+  background: none;
+  color: #b05050;
+  border: 1px solid #7a3030;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.deleteClientBtn:hover { background: #3d1a1a; }

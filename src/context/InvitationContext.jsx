@@ -1,9 +1,11 @@
 import { createContext, useContext, useState, useEffect, useRef } from "react"
 
-const STORAGE_KEY = "einvitation_data"
-
 const defaultState = {
   eventTitle: "",
+  eventDate: "2026-05-22",
+  eventTime: "06:00",
+  songSrc: "/images/song.mp3",
+  appsScriptUrl: "",
   detailsText: "",
   agendaText: "",
   locationMapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7450.029630352419!2d104.93601146758536!3d11.573063097636176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109514b13bd5d97%3A0x55fdac143b4c4d57!2sSokha%20Phnom%20Penh%20Hotel!5e0!3m2!1sen!2skh!4v1777483092984!5m2!1sen!2skh",
@@ -26,16 +28,17 @@ const defaultState = {
 
 const InvitationContext = createContext(null)
 
-export function InvitationProvider({ children }) {
+export function InvitationProvider({ children, clientId }) {
+  const storageKey = `einvitation_data_${clientId}`
+
   const [data, setData] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY)
+      const saved = localStorage.getItem(storageKey)
       if (!saved) return defaultState
       const parsed = JSON.parse(saved)
-      // Don't let empty saved values override hardcoded defaults
       const merged = { ...defaultState }
       for (const key of Object.keys(defaultState)) {
-        if (parsed[key] !== undefined && parsed[key] !== "" && parsed[key] !== null) {
+        if (parsed[key] !== undefined && parsed[key] !== null) {
           merged[key] = parsed[key]
         }
       }
@@ -55,7 +58,8 @@ export function InvitationProvider({ children }) {
   }, [data])
 
   useEffect(() => {
-    const channel = new BroadcastChannel("einvitation_sync")
+    const channelName = `einvitation_sync_${clientId}`
+    const channel = new BroadcastChannel(channelName)
     channelRef.current = channel
     channel.onmessage = (e) => {
       if (e.data?.type === "SYNC") {
@@ -73,7 +77,7 @@ export function InvitationProvider({ children }) {
       channel.close()
       channelRef.current = null
     }
-  }, [])
+  }, [clientId])
 
   useEffect(() => {
     if (!isMounted.current) {
@@ -91,10 +95,8 @@ export function InvitationProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+      localStorage.setItem(storageKey, JSON.stringify(data))
     } catch {
-      // Quota exceeded — save without images so text data always persists.
-      // Images are synced between tabs via BroadcastChannel.
       try {
         const stripped = {
           ...data,
@@ -102,12 +104,12 @@ export function InvitationProvider({ children }) {
             Object.keys(data.images ?? {}).map((k) => [k, null]),
           ),
         }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stripped))
+        localStorage.setItem(storageKey, JSON.stringify(stripped))
       } catch {
         /* still too large, skip */
       }
     }
-  }, [data])
+  }, [data, storageKey])
 
   const update = (patch) => setData((prev) => ({ ...prev, ...patch }))
 
@@ -120,9 +122,7 @@ export function InvitationProvider({ children }) {
   const reset = () => setData(defaultState)
 
   return (
-    <InvitationContext.Provider
-      value={{ data, update, reset, broadcastUpdate }}
-    >
+    <InvitationContext.Provider value={{ data, update, reset, broadcastUpdate }}>
       {children}
     </InvitationContext.Provider>
   )

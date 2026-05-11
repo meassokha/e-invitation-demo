@@ -1,0 +1,17 @@
+Setup New Client
+
+--------------------------------------
+Google sheet for RSVP
+--------------------------------------
+Create an online google sheet
+Create 4 columns
+		-Timestamp
+		-Guest Param
+		-Name
+		-Attendance
+Go to Extensions => App Script
+Paste the code
+Deploy => New Deployment =>Select type: Web app
+Description: whatever
+Web app: Execute as me
+Who has access: Anyone

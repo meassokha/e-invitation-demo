@@ -72,19 +72,53 @@ export default function LandingPage() {
       {/* ── Navbar ── */}
       <nav className={styles.nav}>
         <div className={styles.navInner}>
-          <span className={styles.logo}>Sovannaphum</span>
+          <span className={styles.logo}>Sokha Digital Solution</span>
 
-          <div className={`${styles.navLinks} ${menuOpen ? styles.navOpen : ""}`}>
-            <a href="#features" className={styles.navLink} onClick={() => setMenuOpen(false)}>Features</a>
-            <a href="#how" className={styles.navLink} onClick={() => setMenuOpen(false)}>How it works</a>
-            <Link to="/invite?guest=Demo" className={styles.navLink} onClick={() => setMenuOpen(false)}>Demo</Link>
-            <a href="#contact" className={styles.navLink} onClick={() => setMenuOpen(false)}>Contact</a>
+          <div
+            className={`${styles.navLinks} ${menuOpen ? styles.navOpen : ""}`}
+          >
+            <a
+              href="#features"
+              className={styles.navLink}
+              onClick={() => setMenuOpen(false)}
+            >
+              Features
+            </a>
+            <a
+              href="#how"
+              className={styles.navLink}
+              onClick={() => setMenuOpen(false)}
+            >
+              How it works
+            </a>
+            <Link
+              to="/invite?guest=Demo"
+              className={styles.navLink}
+              onClick={() => setMenuOpen(false)}
+            >
+              Demo
+            </Link>
+            <a
+              href="#contact"
+              className={styles.navLink}
+              onClick={() => setMenuOpen(false)}
+            >
+              Contact
+            </a>
           </div>
 
-          <Link to="/invite?guest=Demo" className={styles.navCta}>See Demo</Link>
+          <Link to="/invite?guest=Demo" className={styles.navCta}>
+            See Demo
+          </Link>
 
-          <button className={styles.burger} onClick={() => setMenuOpen((v) => !v)} aria-label="Menu">
-            <span /><span /><span />
+          <button
+            className={styles.burger}
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label="Menu"
+          >
+            <span />
+            <span />
+            <span />
           </button>
         </div>
       </nav>
@@ -96,36 +130,42 @@ export default function LandingPage() {
           <div className={styles.heroText}>
             <div className={styles.heroBadge}>Digital Wedding Invitations</div>
             <h1 className={styles.heroTitle}>
-              Invitations as beautiful as your<br />
+              Invitations as beautiful as your
+              <br />
               <span className={styles.heroAccent}>love story</span>
             </h1>
             <p className={styles.heroSub}>
-              Send one link. Let guests RSVP instantly.<br />
+              Send one link. Let guests RSVP instantly.
+              <br />
               We handle the design — you handle the celebration.
             </p>
-            <div className={styles.heroBtns}>
-              <a href="#contact" className={styles.heroBtn}>Get Your Invitation</a>
-              <Link to="/invite?guest=Demo" className={styles.heroBtnOutline}>View Demo</Link>
-            </div>
           </div>
 
           <div className={styles.heroMockup}>
             <div className={styles.mockupPhone}>
               <div className={styles.mockupScreen}>
-                <div className={styles.mockupCover}>
-                  <div className={styles.mockupNames}>Sokha & Dara</div>
-                  <div className={styles.mockupDate}>December 12, 2025</div>
-                  <div className={styles.mockupOpenBtn}>Open Invitation</div>
-                </div>
+                <img src="/images/cover2.gif" alt="Invitation preview" className={styles.mockupImg} />
               </div>
             </div>
             <div className={styles.mockupGlow} />
+          </div>
+
+          <div className={styles.heroBtns}>
+            <a href="#contact" className={styles.heroBtn}>
+              Get Your Invitation
+            </a>
+            <Link to="/invite?guest=Demo" className={styles.heroBtnOutline}>
+              View Demo
+            </Link>
           </div>
         </div>
 
         <div className={styles.heroWave}>
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
-            <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#faf9f7" />
+            <path
+              d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"
+              fill="#faf9f7"
+            />
           </svg>
         </div>
       </section>
@@ -134,7 +174,9 @@ export default function LandingPage() {
       <section className={styles.features} id="features">
         <div className={styles.sectionWrap}>
           <p className={styles.sectionLabel}>Why choose us</p>
-          <h2 className={styles.sectionTitle}>Everything you need for the perfect invitation</h2>
+          <h2 className={styles.sectionTitle}>
+            Everything you need for the perfect invitation
+          </h2>
           <div className={styles.featureGrid}>
             {features.map((f) => (
               <div key={f.title} className={styles.featureCard}>
@@ -159,12 +201,16 @@ export default function LandingPage() {
                 <div className={styles.stepNum}>{s.num}</div>
                 <h3 className={styles.stepTitle}>{s.title}</h3>
                 <p className={styles.stepDesc}>{s.desc}</p>
-                {i < steps.length - 1 && <div className={styles.stepArrow}>→</div>}
+                {i < steps.length - 1 && (
+                  <div className={styles.stepArrow}>→</div>
+                )}
               </div>
             ))}
           </div>
           <div className={styles.howCta}>
-            <a href="#contact" className={styles.heroBtn}>Start Now</a>
+            <a href="#contact" className={styles.heroBtn}>
+              Start Now
+            </a>
           </div>
         </div>
       </section>
@@ -173,15 +219,20 @@ export default function LandingPage() {
       <section className={styles.preview}>
         <div className={styles.sectionWrap}>
           <p className={styles.sectionLabel}>See it in action</p>
-          <h2 className={styles.sectionTitle}>A real invitation — just for you</h2>
+          <h2 className={styles.sectionTitle}>
+            A real invitation — just for you
+          </h2>
           <p className={styles.previewSub}>
-            Click the demo to experience exactly what your guests will see — the opening animation, music, photo gallery, and RSVP form.
+            Click the demo to experience exactly what your guests will see — the
+            opening animation, music, photo gallery, and RSVP form.
           </p>
           <Link to="/invite?guest=Demo" className={styles.demoCard}>
             <div className={styles.demoCardInner}>
               <div className={styles.demoLabel}>Live Demo</div>
               <div className={styles.demoNames}>Sokha & Dara</div>
-              <div className={styles.demoDate}>December 12, 2025 · Phnom Penh</div>
+              <div className={styles.demoDate}>
+                December 12, 2025 · Phnom Penh
+              </div>
               <div className={styles.demoOpen}>Tap to Open Invitation →</div>
             </div>
           </Link>
@@ -213,9 +264,12 @@ export default function LandingPage() {
         <div className={styles.contactGradient} />
         <div className={styles.sectionWrap}>
           <p className={styles.sectionLabelLight}>Get in touch</p>
-          <h2 className={styles.sectionTitleLight}>Ready to create your invitation?</h2>
+          <h2 className={styles.sectionTitleLight}>
+            Ready to create your invitation?
+          </h2>
           <p className={styles.contactSub}>
-            Contact us on your preferred platform. We typically respond within a few hours.
+            Contact us on your preferred platform. We typically respond within a
+            few hours.
           </p>
           <div className={styles.contactBtns}>
             <a
@@ -224,8 +278,13 @@ export default function LandingPage() {
               rel="noreferrer"
               className={styles.contactBtnFb}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
               </svg>
               Message on Facebook
             </a>
@@ -235,8 +294,13 @@ export default function LandingPage() {
               rel="noreferrer"
               className={styles.contactBtnTg}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z" />
               </svg>
               Message on Telegram
             </a>
@@ -248,7 +312,9 @@ export default function LandingPage() {
       <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <span className={styles.footerLogo}>Sovannaphum</span>
-          <span className={styles.footerCopy}>© 2025 · Digital Wedding Invitations</span>
+          <span className={styles.footerCopy}>
+            © 2025 · Digital Wedding Invitations
+          </span>
         </div>
       </footer>
     </div>

@@ -1,28 +1,27 @@
 import { useState } from "react"
 import styles from "./RSVPSection.module.css"
-import { APPS_SCRIPT_URL } from "../config/appsScript"
+import { useInvitation } from "../context/InvitationContext"
 
-const STORAGE_KEY = "einvitation_rsvp"
-
-function loadRSVPs() {
+function loadRSVPs(storageKey) {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")
+    return JSON.parse(localStorage.getItem(storageKey) || "[]")
   } catch {
     return []
   }
 }
 
-function saveRSVP(entry) {
-  const list = loadRSVPs()
-  // Update existing or add new
+function saveRSVP(storageKey, entry) {
+  const list = loadRSVPs(storageKey)
   const idx = list.findIndex((r) => r.guestParam === entry.guestParam)
   if (idx >= 0) list[idx] = entry
   else list.push(entry)
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list))
+  localStorage.setItem(storageKey, JSON.stringify(list))
 }
 
-export default function RSVPSection({ guestName }) {
-  const existing = loadRSVPs().find((r) => r.guestParam === guestName)
+export default function RSVPSection({ guestName, clientId }) {
+  const { data } = useInvitation()
+  const storageKey = `einvitation_rsvp_${clientId}`
+  const existing = loadRSVPs(storageKey).find((r) => r.guestParam === guestName)
 
   const [name, setName] = useState(guestName || "")
   const [attendance, setAttendance] = useState(existing?.attendance || "")
@@ -31,14 +30,8 @@ export default function RSVPSection({ guestName }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!name.trim()) {
-      setError("Please enter your name.")
-      return
-    }
-    if (!attendance) {
-      setError("Please select your attendance.")
-      return
-    }
+    if (!name.trim()) { setError("Please enter your name."); return }
+    if (!attendance) { setError("Please select your attendance."); return }
 
     const entry = {
       guestParam: guestName,
@@ -47,31 +40,29 @@ export default function RSVPSection({ guestName }) {
       submittedAt: new Date().toISOString(),
     }
 
-    try {
-      const formData = new FormData()
-      formData.append("guestParam", entry.guestParam)
-      formData.append("name", entry.name)
-      formData.append("attendance", entry.attendance)
-
-      await fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        body: formData,
-      })
-    } catch (err) {
-      console.error("RSVP send failed:", err)
+    const appsScriptUrl = data.appsScriptUrl || ""
+    if (appsScriptUrl) {
+      try {
+        const formData = new FormData()
+        formData.append("guestParam", entry.guestParam)
+        formData.append("name", entry.name)
+        formData.append("attendance", entry.attendance)
+        await fetch(appsScriptUrl, { method: "POST", body: formData })
+      } catch (err) {
+        console.error("RSVP send failed:", err)
+      }
     }
 
-    saveRSVP(entry)
+    saveRSVP(storageKey, entry)
     setSubmitted(true)
     setError("")
   }
+
   return (
     <section className={styles.section}>
       <div className={styles.inner}>
         <h2 className={styles.title}>សូមបញ្ជាក់ពីការចូលរូមរបស់លោកអ្នក</h2>
-        <p className={styles.sub}>
-          Kindly respond by confirming your attendance
-        </p>
+        <p className={styles.sub}>Kindly respond by confirming your attendance</p>
 
         {submitted ? (
           <div className={styles.thanks}>
@@ -81,10 +72,7 @@ export default function RSVPSection({ guestName }) {
                 ? `We look forward to celebrating with you, ${name}!`
                 : `Thank you for letting us know, ${name}. You will be missed.`}
             </p>
-            <button
-              className={styles.editBtn}
-              onClick={() => setSubmitted(false)}
-            >
+            <button className={styles.editBtn} onClick={() => setSubmitted(false)}>
               Change response
             </button>
           </div>
@@ -103,9 +91,7 @@ export default function RSVPSection({ guestName }) {
             <div className={styles.field}>
               <label>Will you attend?</label>
               <div className={styles.options}>
-                <label
-                  className={`${styles.option} ${attendance === "yes" ? styles.selected : ""}`}
-                >
+                <label className={`${styles.option} ${attendance === "yes" ? styles.selected : ""}`}>
                   <input
                     type="radio"
                     name="attendance"
@@ -115,9 +101,7 @@ export default function RSVPSection({ guestName }) {
                   />
                   ខ្ញុំនឹងចូលរូម
                 </label>
-                <label
-                  className={`${styles.option} ${attendance === "no" ? styles.selected : ""}`}
-                >
+                <label className={`${styles.option} ${attendance === "no" ? styles.selected : ""}`}>
                   <input
                     type="radio"
                     name="attendance"

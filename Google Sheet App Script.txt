@@ -1,0 +1,48 @@
+const SHEET_NAME = "Sheet1";
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+  const guestParam = e.parameter.guestParam || "";
+  const name = e.parameter.name || "";
+  const attendance = e.parameter.attendance || "";
+  const timestamp = new Date().toISOString();
+
+  const data = sheet.getDataRange().getValues();
+  let existingRow = -1;
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][1] === guestParam) { existingRow = i + 1; break; }
+  }
+
+  if (existingRow > 0) {
+    sheet.getRange(existingRow, 1, 1, 4).setValues([[timestamp, guestParam, name, attendance]]);
+  } else {
+    sheet.appendRow([timestamp, guestParam, name, attendance]);
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  if (e.parameter.action === "report") {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+    const rows = sheet.getDataRange().getValues();
+
+    // Skip header row (row 0), map each row to an object
+    const data = rows.slice(1).map((row) => ({
+      timestamp:  row[0],
+      guestParam: row[1],
+      name:       row[2],
+      attendance: row[3],
+    }));
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "ok", data }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}

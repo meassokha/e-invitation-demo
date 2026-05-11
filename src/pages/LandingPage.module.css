@@ -132,14 +132,19 @@
   max-width: 1100px;
   margin: 0 auto;
   padding: 100px 24px 100px;
-  display: flex;
-  align-items: center;
-  gap: 64px;
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  grid-template-areas:
+    "text mockup"
+    "btns mockup";
+  column-gap: 64px;
+  row-gap: 36px;
   width: 100%;
 }
 .heroText {
-  flex: 1;
+  grid-area: text;
   min-width: 0;
+  align-self: end;
 }
 .heroBadge {
   display: inline-block;
@@ -172,9 +177,10 @@
   font-size: 17px;
   color: rgba(255,255,255,0.7);
   line-height: 1.7;
-  margin-bottom: 36px;
 }
 .heroBtns {
+  grid-area: btns;
+  align-self: start;
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
@@ -215,7 +221,8 @@
 
 /* Phone Mockup */
 .heroMockup {
-  flex-shrink: 0;
+  grid-area: mockup;
+  align-self: center;
   position: relative;
   width: 260px;
 }
@@ -242,39 +249,11 @@
   overflow: hidden;
   background: linear-gradient(160deg, #1a0a38 0%, #0d0518 50%, #2a0a40 100%);
 }
-.mockupCover {
+.mockupImg {
   width: 100%;
   height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 24px;
-  text-align: center;
-  background: linear-gradient(160deg, rgba(232,121,249,0.08) 0%, transparent 100%);
-}
-.mockupNames {
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  color: #f0abfc;
-  font-style: italic;
-}
-.mockupDate {
-  font-size: 11px;
-  color: rgba(255,255,255,0.5);
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-.mockupOpenBtn {
-  margin-top: 16px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: rgba(232,121,249,0.6);
-  border: 1px solid rgba(232,121,249,0.2);
-  padding: 6px 16px;
-  border-radius: 99px;
+  object-fit: cover;
+  display: block;
 }
 
 /* Hero Wave */
@@ -286,9 +265,10 @@
 .heroWave svg { display: block; width: 100%; height: 80px; }
 
 @media (max-width: 860px) {
-  .heroContent { flex-direction: column; gap: 48px; padding: 120px 24px 80px; }
+  .heroContent { display: flex; flex-direction: column; align-items: center; gap: 48px; padding: 120px 24px 80px; }
   .heroMockup { width: 200px; }
   .mockupPhone { width: 200px; height: 400px; }
+  .heroBtns { align-self: stretch; justify-content: center; }
 }
 @media (max-width: 500px) {
   .heroTitle { font-size: clamp(28px, 8vw, 40px); }

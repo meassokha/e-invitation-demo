@@ -1,18 +1,29 @@
 import { useState, useEffect, useCallback } from "react"
-import { APPS_SCRIPT_URL } from "../config/appsScript"
+import { useParams } from "react-router-dom"
+import { useInvitation } from "../context/InvitationContext"
+import { getClients } from "../lib/clientRegistry"
 import styles from "./RSVPReportPage.module.css"
 
 export default function RSVPReportPage() {
+  const { clientId } = useParams()
+  const { data } = useInvitation()
+  const appsScriptUrl = data.appsScriptUrl || ""
+  const displayName = getClients().find((c) => c.id === clientId)?.displayName || clientId
+
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
   const [lastFetched, setLastFetched] = useState(null)
 
   const fetchData = useCallback(async () => {
+    if (!appsScriptUrl) {
+      setLoading(false)
+      return
+    }
     setLoading(true)
     setError("")
     try {
-      const res = await fetch(`${APPS_SCRIPT_URL}?action=report`)
+      const res = await fetch(`${appsScriptUrl}?action=report`)
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const json = await res.json()
       if (json.error) throw new Error(json.error)
@@ -24,7 +35,7 @@ export default function RSVPReportPage() {
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [appsScriptUrl])
 
   useEffect(() => { fetchData() }, [fetchData])
 
@@ -36,16 +47,21 @@ export default function RSVPReportPage() {
       <div className={styles.header}>
         <div>
           <h1 className={styles.title}>RSVP Report</h1>
+          <p className={styles.clientName}>{displayName}</p>
           {lastFetched && (
-            <p className={styles.lastFetched}>
-              Last updated: {lastFetched.toLocaleTimeString()}
-            </p>
+            <p className={styles.lastFetched}>Last updated: {lastFetched.toLocaleTimeString()}</p>
           )}
         </div>
-        <button className={styles.refreshBtn} onClick={fetchData} disabled={loading}>
+        <button className={styles.refreshBtn} onClick={fetchData} disabled={loading || !appsScriptUrl}>
           {loading ? "Loading..." : "Refresh"}
         </button>
       </div>
+
+      {!appsScriptUrl && (
+        <div className={styles.noUrlBox}>
+          No Apps Script URL configured for this client. Set it in <strong>Setup → Event Details</strong>.
+        </div>
+      )}
 
       {error && <div className={styles.errorBox}>{error}</div>}
 
@@ -64,7 +80,7 @@ export default function RSVPReportPage() {
         </div>
       </div>
 
-      {!loading && rows.length === 0 && !error && (
+      {!loading && rows.length === 0 && !error && appsScriptUrl && (
         <p className={styles.empty}>No responses yet.</p>
       )}
 
